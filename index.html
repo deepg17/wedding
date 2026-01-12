@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radhika & Vikas - Wedding Invitation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --light-gold: #F5E8AA;
+            --cream: #FFF9F0;
+            --ivory: #FFFFF0;
+            --dark-brown: #3C2A21;
+            --light-brown: #8B7355;
+            --red: #A52A2A;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--dark-brown);
+            color: var(--dark-brown);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 115, 85, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(60, 42, 33, 0.05) 0%, transparent 50%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: fixed;
+            font-size: 40px;
+            color: rgba(212, 175, 55, 0.1);
+            z-index: -1;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        /* Main Invitation Card */
+        .invitation-card {
+            width: 100%;
+            max-width: 1200px;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--ivory) 100%);
+            border-radius: 30px;
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(212, 175, 55, 0.2),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+            margin: 20px;
+            z-index: 1;
+        }
+
+        /* Decorative Border */
+        .card-border {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .corner-decoration {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            z-index: 2;
+        }
+
+        .corner-tl { top: 25px; left: 25px; border-top: 3px solid var(--gold); border-left: 3px solid var(--gold); }
+        .corner-tr { top: 25px; right: 25px; border-top: 3px solid var(--gold); border-right: 3px solid var(--gold); }
+        .corner-bl { bottom: 25px; left: 25px; border-bottom: 3px solid var(--gold); border-left: 3px solid var(--gold); }
+        .corner-br { bottom: 25px; right: 25px; border-bottom: 3px solid var(--gold); border-right: 3px solid var(--gold); }
+
+        /* Card Layout */
+        .card-content {
+            padding: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Section */
+        .header-section {
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .header-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 20%;
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .blessing {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            letter-spacing: 8px;
+            color: var(--light-brown);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+
+        .blessing::before,
+        .blessing::after {
+            content: '✻';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 16px;
+        }
+
+        .blessing::before { left: -40px; }
+        .blessing::after { right: -40px; }
+
+        .main-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 85px;
+            color: var(--dark-brown);
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .main-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* Couple Section */
+        .couple-section {
+            text-align: center;
+            padding: 50px 0;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .couple-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .couple-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 100px;
+            color: var(--dark-brown);
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .couple-names .and {
+            font-size: 60px;
+            color: var(--gold);
+            margin: 0 20px;
+            position: relative;
+            top: -15px;
+        }
+
+        .date-box {
+            display: inline-block;
+            padding: 25px 50px;
+            border: 3px solid var(--gold);
+            border-radius: 15px;
+            background: rgba(212, 175, 55, 0.05);
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .date-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.7s;
+        }
+
+        .date-box:hover::before {
+            left: 100%;
+        }
+
+        .wedding-date {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--dark-brown);
+            letter-spacing: 4px;
+        }
+
+        .wedding-day {
+            font-size: 24px;
+            color: var(--light-brown);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Parents Section */
+        .parents-section {
+            text-align: center;
+            padding: 40px 0;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .parents-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+        }
+
+        .parents-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--light-brown);
+            margin-bottom: 40px;
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        .parents-names {
+            font-size: 28px;
+            color: var(--dark-brown);
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+
+        .parents-names .late {
+            font-size: 20px;
+            color: var(--light-brown);
+            font-style: italic;
+            margin-left: 10px;
+            position: relative;
+            top: -2px;
+        }
+
+        .divider {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 30px auto;
+        }
+
+        /* Wedding Details */
+        .details-section {
+            text-align: center;
+            padding: 50px 0;
+            margin: 40px 0;
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(212, 175, 55, 0.05));
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .details-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--dark-brown);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .details-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .detail-item {
+            margin: 30px 0;
+            padding: 0 20px;
+        }
+
+        .detail-icon {
+            font-size: 32px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .detail-text {
+            font-size: 24px;
+            color: var(--dark-brown);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .detail-subtext {
+            font-size: 18px;
+            color: var(--light-brown);
+            font-style: italic;
+        }
+
+        /* Events Timeline */
+        .events-section {
+            padding: 50px 0;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .events-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--dark-brown);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .events-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .event-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(212, 175, 55, 0.05));
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--gold), var(--dark-gold));
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .event-date {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .event-name {
+            font-size: 24px;
+            color: var(--dark-brown);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .event-location {
+            font-size: 16px;
+            color: var(--light-brown);
+            font-style: italic;
+        }
+
+        /* Venue Section */
+        .venue-section {
+            text-align: center;
+            padding: 50px 0;
+            margin: 40px 0;
+            position: relative;
+            background: linear-gradient(rgba(60, 42, 33, 0.03), rgba(60, 42, 33, 0.01));
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .venue-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--dark-brown);
+            margin-bottom: 30px;
+        }
+
+        .venue-name {
+            font-size: 28px;
+            color: var(--gold);
+            margin: 15px 0;
+            font-weight: 600;
+        }
+
+        .venue-address {
+            font-size: 20px;
+            color: var(--light-brown);
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            padding: 40px 0;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+        }
+
+        .contact-quote {
+            font-family: 'Great Vibes', cursive;
+            font-size: 42px;
+            color: var(--dark-brown);
+            margin-bottom: 40px;
+            line-height: 1.4;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-info {
+            font-size: 22px;
+            color: var(--dark-brown);
+            margin: 20px 0;
+        }
+
+        .contact-phone {
+            font-size: 24px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+        }
+
+        .footer-mantra {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--light-brown);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .made-with-love {
+            font-size: 16px;
+            color: var(--light-brown);
+            margin-top: 30px;
+        }
+
+        .heart {
+            color: var(--red);
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .card-content {
+                padding: 40px;
+            }
+            
+            .couple-names {
+                font-size: 80px;
+            }
+            
+            .main-title {
+                font-size: 70px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .invitation-card {
+                margin: 10px;
+                border-radius: 20px;
+            }
+            
+            .card-content {
+                padding: 30px 20px;
+            }
+            
+            .couple-names {
+                font-size: 60px;
+            }
+            
+            .couple-names .and {
+                font-size: 40px;
+                top: -10px;
+            }
+            
+            .main-title {
+                font-size: 50px;
+            }
+            
+            .blessing {
+                font-size: 18px;
+                letter-spacing: 5px;
+            }
+            
+            .wedding-date {
+                font-size: 24px;
+                letter-spacing: 2px;
+            }
+            
+            .contact-quote {
+                font-size: 32px;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .couple-names {
+                font-size: 48px;
+            }
+            
+            .main-title {
+                font-size: 40px;
+            }
+            
+            .parents-names {
+                font-size: 22px;
+            }
+            
+            .detail-text {
+                font-size: 20px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .invitation-card {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+            }
+            
+            .floating-element {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Pattern -->
+    <div class="bg-pattern"></div>
+    
+    <!-- Floating Elements -->
+    <div class="floating-elements-container"></div>
+    
+    <!-- Main Invitation Card -->
+    <div class="invitation-card">
+        <!-- Decorative Border -->
+        <div class="card-border"></div>
+        
+        <!-- Corner Decorations -->
+        <div class="corner-decoration corner-tl"></div>
+        <div class="corner-decoration corner-tr"></div>
+        <div class="corner-decoration corner-bl"></div>
+        <div class="corner-decoration corner-br"></div>
+        
+        <!-- Card Content -->
+        <div class="card-content">
+            <!-- Header -->
+            <div class="header-section">
+                <div class="blessing">ॐ श्री गणेशाय नमः</div><br>
+                <h1 class="main-title">Wedding Invitation</h1>
+                <p style="font-size: 18px; color: var(--light-brown); letter-spacing: 3px; margin-top: 10px;">
+                    With the blessings of our family and friends
+                </p>
+            </div>
+            
+            <!-- Couple Section -->
+            <div class="couple-section">
+                <h2 class="couple-names">
+                    Radhika
+                    <span class="and">&</span>
+                    Vikas
+                </h2>
+                
+                <div class="date-box">
+                    <div class="wedding-date">FEBRUARY 13TH, 2026</div>
+                    <div class="wedding-day">Friday at 7:00 PM</div>
+                </div>
+            </div>
+            
+            <!-- Parents Section -->
+            <div class="parents-section">
+                <div class="parents-title">
+                    With the grace of God and the blessings of our elders
+                </div>
+                
+                <div class="parents-names">
+                    Mr. Ram Kumar Varshney <span class="late">(Late)</span>
+                </div>
+                <div class="parents-names">&</div>
+                <div class="parents-names">Mrs. Preeti Varshney</div>
+                
+                <div class="divider"></div>
+                
+                <div style="font-size: 20px; color: var(--light-brown); margin: 30px 0;">
+                    Request the honour of your presence at the wedding of their daughter
+                </div>
+                
+                <div class="parents-names" style="color: var(--gold); font-size: 32px; margin-top: 20px;">
+                    Radhika Varshney
+                </div>
+                
+                <div style="font-size: 20px; color: var(--light-brown); margin: 20px 0;">
+                    with
+                </div>
+                
+                <div class="parents-names" style="color: var(--gold); font-size: 32px;">
+                    Vikas Gupta
+                </div>
+                
+                <div style="font-size: 18px; color: var(--light-brown); margin-top: 30px;">
+                    Son of Mr. Girish Chandra Gupta & Mrs. Anita Gupta
+                </div>
+            </div>
+            
+            <!-- Wedding Details -->
+            <div class="details-section">
+                <h3 class="details-title">Wedding Details</h3>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="far fa-calendar-alt"></i>
+                    </div>
+                    <div class="detail-text">Friday, February 13th, 2026</div>
+                    <div class="detail-subtext">7:00 PM onwards</div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="detail-text">Shanti Bhawan Guest House</div>
+                    <div class="detail-subtext">Danpur, Near Dubai, Uttar Pradesh</div>
+                </div>
+            </div>
+            
+            <!-- Events Timeline -->
+            <div class="events-section">
+                <h3 class="events-title">Wedding Events</h3>
+                
+                <div class="events-grid">
+                    <div class="event-card">
+                        <div class="event-date">FEBRUARY 11TH, 2026</div>
+                        <div class="event-name">Haldi Ceremony</div>
+                        <div class="event-location">Rasulpur, Moradabad</div>
+                    </div>
+                    
+                    <div class="event-card">
+                        <div class="event-date">FEBRUARY 12TH, 2026</div>
+                        <div class="event-name">Mehndi Ceremony</div>
+                        <div class="event-location">Rasulpur, Moradabad</div>
+                    </div>
+                    
+                    <div class="event-card">
+                        <div class="event-date">FEBRUARY 12TH, 2026</div>
+                        <div class="event-name">Sangeet Ceremony</div>
+                        <div class="event-location">Rasulpur, Moradabad</div>
+                    </div>
+                    
+                    <div class="event-card">
+                        <div class="event-date">FEBRUARY 13TH, 2026</div>
+                        <div class="event-name">Wedding Ceremony</div>
+                        <div class="event-location">Shanti Bhawan Guest House, Danpur</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Venue Section -->
+            <div class="venue-section">
+                <h3 class="venue-title">Wedding Venue</h3>
+                <div class="venue-name">Shanti Bhawan Guest House</div>
+                <div class="venue-address">
+                    Danpur, Near Dubai<br>
+                    Uttar Pradesh
+                </div>
+            </div>
+            
+            <!-- Contact Section -->
+            <div class="contact-section">
+                <div class="contact-quote">
+                    "Where love finds its forever, your presence completes the celebration."
+                </div>
+                
+                <div class="contact-info">
+                    For any queries, please contact:
+                </div>
+                
+                <div class="contact-info">
+                    Kapil Varshney <span class="late">(Late)</span> & Tanuj Varshney
+                </div>
+                
+                <div class="contact-phone">
+                    <i class="fas fa-phone"></i> +91 7417586912
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer">
+                <div class="footer-mantra">
+                    ॐ सह नाववतु | सह नौ भुनक्तु | सह वीर्यं करवावहै<br>
+                    तेजस्वि नावधीतमस्तु मा विद्विषावहै ||
+                </div>
+                
+                <div class="footer-mantra" style="margin-top: 20px;">
+                    ॐ शान्तिः शान्तिः शान्तिः ||
+                </div>
+                
+                <div class="made-with-love">
+                    Made with <span class="heart">♥</span> for Radhika & Vikas
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating decorative elements
+        function createFloatingElements() {
+            const container = document.querySelector('.floating-elements-container');
+            const symbols = ['❀', '✿', '❁', '✦', '✧', '❈', '✥', '✢', '✣', '✤', '♥', '♡'];
+            
+            for (let i = 0; i < 25; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                // Random position and size
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.fontSize = `${Math.random() * 30 + 20}px`;
+                element.style.color = `rgba(212, 175, 55, ${Math.random() * 0.1 + 0.05})`;
+                
+                // Random animation
+                const duration = Math.random() * 30 + 20;
+                const delay = Math.random() * 10;
+                element.style.animationDuration = `${duration}s`;
+                element.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(element);
+            }
+        }
+
+        // Add gold foil effect to certain elements
+        function addGoldFoilEffect() {
+            const elements = document.querySelectorAll('.couple-names, .main-title, .wedding-date');
+            
+            elements.forEach(el => {
+                el.style.position = 'relative';
+                el.style.display = 'inline-block';
+                
+                // Create shimmer effect
+                const shimmer = document.createElement('div');
+                shimmer.style.position = 'absolute';
+                shimmer.style.top = '0';
+                shimmer.style.left = '-100%';
+                shimmer.style.width = '100%';
+                shimmer.style.height = '100%';
+                shimmer.style.background = 'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent)';
+                shimmer.style.animation = 'shimmer 3s infinite';
+                
+                el.appendChild(shimmer);
+            });
+            
+            // Add shimmer animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes shimmer {
+                    0% { left: -100%; }
+                    100% { left: 100%; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Add hover effects to event cards
+        function addCardHoverEffects() {
+            const cards = document.querySelectorAll('.event-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        }
+
+        // Add date box hover effect
+        function addDateBoxEffect() {
+            const dateBox = document.querySelector('.date-box');
+            
+            dateBox.addEventListener('mouseenter', function() {
+                this.style.borderColor = 'var(--dark-gold)';
+                this.style.boxShadow = '0 10px 30px rgba(212, 175, 55, 0.2)';
+            });
+            
+            dateBox.addEventListener('mouseleave', function() {
+                this.style.borderColor = 'var(--gold)';
+                this.style.boxShadow = 'none';
+            });
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            createFloatingElements();
+            addGoldFoilEffect();
+            addCardHoverEffects();
+            addDateBoxEffect();
+            
+            // Add subtle fade-in animation to the card
+            const card = document.querySelector('.invitation-card');
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                card.style.transition = 'all 1s ease-out';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 300);
+            
+            // Add subtle glow animation to couple names
+            const coupleNames = document.querySelector('.couple-names');
+            setInterval(() => {
+                coupleNames.style.textShadow = '0 0 20px rgba(212, 175, 55, 0.5)';
+                setTimeout(() => {
+                    coupleNames.style.textShadow = 'none';
+                }, 1000);
+            }, 3000);
+            
+            // Add print functionality
+            window.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'p') {
+                    e.preventDefault();
+                    window.print();
+                }
+            });
+            
+            // Add a subtle background music toggle (optional)
+            const musicToggle = document.createElement('div');
+            musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+            musicToggle.style.position = 'fixed';
+            musicToggle.style.bottom = '20px';
+            musicToggle.style.right = '20px';
+            musicToggle.style.width = '50px';
+            musicToggle.style.height = '50px';
+            musicToggle.style.background = 'var(--gold)';
+            musicToggle.style.color = 'var(--dark-brown)';
+            musicToggle.style.borderRadius = '50%';
+            musicToggle.style.display = 'flex';
+            musicToggle.style.justifyContent = 'center';
+            musicToggle.style.alignItems = 'center';
+            musicToggle.style.cursor = 'pointer';
+            musicToggle.style.zIndex = '1000';
+            musicToggle.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
+            musicToggle.style.fontSize = '20px';
+            
+            musicToggle.addEventListener('click', function() {
+                // This would trigger background music in a real implementation
+                alert('Background music would play here in a complete implementation');
+            });
+            
+            document.body.appendChild(musicToggle);
+        });
+
+        // Add window resize handling for responsive adjustments
+        window.addEventListener('resize', function() {
+            const card = document.querySelector('.invitation-card');
+            if (window.innerWidth < 768) {
+                card.style.margin = '10px';
+            } else {
+                card.style.margin = '20px';
+            }
+        });
+    </script>
+</body>
+</html>
